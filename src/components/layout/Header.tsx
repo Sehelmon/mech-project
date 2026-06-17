@@ -1,6 +1,4 @@
-
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
 import { Recycle } from "lucide-react"
 
 export function Header() {
@@ -19,10 +17,6 @@ export function Header() {
           <Link href="#diagnostics" className="hover:text-primary transition-colors">AI Diagnostics</Link>
           <Link href="#roadmap" className="hover:text-primary transition-colors">Roadmap</Link>
         </nav>
-        <div className="flex items-center gap-4">
-          <Button variant="ghost" className="hidden sm:flex">Log In</Button>
-          <Button size="sm" className="px-5">Get Started</Button>
-        </div>
       </div>
     </header>
   )
