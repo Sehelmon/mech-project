@@ -1,6 +1,6 @@
-
 import { Button } from "@/components/ui/button"
 import { BatteryCharging, Recycle, Zap } from "lucide-react"
+import Link from "next/link"
 
 export function Hero() {
   return (
@@ -15,14 +15,18 @@ export function Hero() {
           Second-Life <span className="text-primary">Battery</span> Marketplace
         </h1>
         <p className="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto mb-10">
-          Fueling the Circular Economy: Repurposing EV Power for a Sustainable Future.
+          Fueling the Circular Economy: Repurposing EV Power for a Sustainable Future with AI-driven health verification.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Button size="lg" className="h-12 px-8 text-base">
-            Explore Marketplace
+          <Button size="lg" className="h-14 px-10 text-lg font-bold shadow-lg shadow-primary/20" asChild>
+            <Link href="#diagnostics">
+              Start AI Diagnostic
+            </Link>
           </Button>
-          <Button size="lg" variant="outline" className="h-12 px-8 text-base border-primary/20 hover:bg-primary/10">
-            Diagnose Your Battery
+          <Button size="lg" variant="outline" className="h-14 px-10 text-lg border-primary/20 hover:bg-primary/10" asChild>
+            <Link href="#marketplace">
+              Explore Assets
+            </Link>
           </Button>
         </div>
         

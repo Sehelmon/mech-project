@@ -1,6 +1,6 @@
 'use server';
 /**
- * @fileOverview An AI agent for analyzing battery health metrics and classifying batteries for their optimal next use.
+ * @fileOverview An advanced AI agent for analyzing battery health metrics and classifying batteries for their optimal next use.
  *
  * - analyzeBatteryLifecycle - A function that handles the battery lifecycle analysis process.
  * - AnalyzeBatteryLifecycleInput - The input type for the analyzeBatteryLifecycle function.
@@ -21,6 +21,12 @@ const AnalyzeBatteryLifecycleInputSchema = z.object({
     .number()
     .min(0)
     .describe('The total number of charge cycles the battery has undergone.'),
+  operatingTemp: z
+    .number()
+    .describe('Average operating temperature in Celsius.'),
+  cellChemistry: z
+    .enum(['NMC', 'LFP', 'NCA'])
+    .describe('The chemical composition of the battery cells.'),
 });
 export type AnalyzeBatteryLifecycleInput = z.infer<
   typeof AnalyzeBatteryLifecycleInputSchema
@@ -33,6 +39,15 @@ const AnalyzeBatteryLifecycleOutputSchema = z.object({
   recommendation: z
     .string()
     .describe('A recommendation for the battery\'s optimal next use.'),
+  estimatedRemainingCycles: z
+    .number()
+    .describe('Estimated number of stable cycles remaining before significant degradation.'),
+  safetyRisk: z
+    .enum(['Low', 'Moderate', 'High'])
+    .describe('The assessed safety risk based on age and cycles.'),
+  estimatedValue: z
+    .string()
+    .describe('Estimated resale value in the second-life marketplace (USD).'),
 });
 export type AnalyzeBatteryLifecycleOutput = z.infer<
   typeof AnalyzeBatteryLifecycleOutputSchema
@@ -48,28 +63,32 @@ const prompt = ai.definePrompt({
   name: 'analyzeBatteryLifecyclePrompt',
   input: { schema: AnalyzeBatteryLifecycleInputSchema },
   output: { schema: AnalyzeBatteryLifecycleOutputSchema },
-  prompt: `You are an AI assistant specializing in electric vehicle battery lifecycle analysis.
+  prompt: `You are an expert AI diagnostic engineer specializing in Lithium-Ion battery degradation and circular economy logistics.
 
-Your task is to classify a battery based on its health metrics and provide a recommendation for its optimal next use.
+Your task is to provide a deep technical analysis of a battery based on its telemetry and chemistry.
 
-Use the following logic for classification:
-- IF capacityPercentage is greater than 90, the classification is "Primary Life".
-- IF capacityPercentage is between 70 and 85 (inclusive), the classification is "Second Life".
-- IF capacityPercentage is below 60, the classification is "Recycle Only".
+Classification Logic:
+- Primary Life (EV Use): Capacity > 85% AND cycles < 1000.
+- Second Life (Storage): Capacity 65% - 85% OR (Capacity > 85% AND cycles > 1000).
+- Recycle Only: Capacity < 60% OR significant safety risks (Extreme ages/cycles).
 
-If the capacity percentage falls outside these specific ranges, make a professional judgment based on general battery knowledge.
+Consider Chemistry:
+- LFP batteries typically have higher cycle counts (up to 3000+) than NMC/NCA (approx 1000-1500).
+- High operating temperatures (>40C) accelerate degradation.
 
-For recommendations, consider the following:
-- Primary Life: Suitable for continued high-demand EV use, potentially extending warranty.
-- Second Life: Ideal for home solar storage, home backup systems, or grid support due to still significant usable energy.
-- Recycle Only: Recommend safe and environmentally responsible recycling to recover valuable materials.
+Input Data:
+Chemistry: {{{cellChemistry}}}
+Capacity: {{{capacityPercentage}}}%
+Age: {{{batteryAge}}} years
+Cycles: {{{chargeCycles}}}
+Avg Temp: {{{operatingTemp}}}°C
 
-Input Metrics:
-Capacity Percentage: {{{capacityPercentage}}}%
-Battery Age: {{{batteryAge}}} years
-Charge Cycles: {{{chargeCycles}}}
-
-Provide the output in the specified JSON format, with a clear classification and a concise recommendation.`,
+Provide:
+1. Classification: Primary Life, Second Life, or Recycle Only.
+2. Recommendation: A 2-3 sentence technical justification.
+3. Estimated Remaining Cycles: Realistic projection.
+4. Safety Risk: Assessment of internal resistance and thermal runaway risk.
+5. Estimated Value: Market value for second-life applications (e.g., "$1,200 - $1,500").`,
 });
 
 const analyzeBatteryLifecycleFlow = ai.defineFlow(
