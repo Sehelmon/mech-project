@@ -1,0 +1,35 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "battery-illustration",
+      "description": "Abstract visualization of an EV battery cell with energy glowing",
+      "imageUrl": "https://picsum.photos/seed/battery88/800/600",
+      "imageHint": "battery cell energy"
+    },
+    {
+      "id": "dashboard-mockup",
+      "description": "A clean high-tech dashboard showing energy analytics and charts",
+      "imageUrl": "https://picsum.photos/seed/dash99/1200/800",
+      "imageHint": "data dashboard interface"
+    },
+    {
+      "id": "solar-storage",
+      "description": "Residential solar panels with energy storage units",
+      "imageUrl": "https://picsum.photos/seed/solar1/600/400",
+      "imageHint": "solar panels storage"
+    },
+    {
+      "id": "grid-support",
+      "description": "Large scale energy grid infrastructure at sunset",
+      "imageUrl": "https://picsum.photos/seed/grid2/600/400",
+      "imageHint": "energy grid infrastructure"
+    },
+    {
+      "id": "sustainability",
+      "description": "Circular economy symbol with green nature integration",
+      "imageUrl": "https://picsum.photos/seed/sust3/600/400",
+      "imageHint": "sustainability green energy"
+    }
+  ]
+}
